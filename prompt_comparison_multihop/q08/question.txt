@@ -1,0 +1,8 @@
+[CONTEXT]
+You have two ropes. Each rope takes exactly 60 minutes to burn from one end to the other, but they burn unevenly — so half the rope doesn't necessarily take 30 minutes.
+
+[QUESTION]
+How can you measure exactly 45 minutes using these two ropes?
+
+[EXPECTED ANSWER]
+Light rope 1 from both ends and rope 2 from one end simultaneously. When rope 1 burns out (30 min), light the other end of rope 2. When rope 2 burns out, 45 minutes have passed.

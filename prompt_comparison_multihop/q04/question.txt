@@ -1,0 +1,8 @@
+[CONTEXT]
+A farmer has 100 meters of fencing. He wants to make a rectangular pen against a barn wall (so he only needs fencing on 3 sides). He wants to maximize the area.
+
+[QUESTION]
+What are the dimensions of the pen for maximum area?
+
+[EXPECTED ANSWER]
+25 meters by 50 meters

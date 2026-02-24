@@ -1,0 +1,97 @@
+==========================================================================================
+RESULTS COMPARISON: Baseline vs Optimized
+==========================================================================================
+
+--- Q1 [✅ BOTH CORRECT] ---
+  context: A group has 5 people. Each person shakes hands with exactly 3 others. No two people shake hands more than once.
+  question: Is this possible?
+
+  Expected:  No
+  Baseline:  ✅ No, this is not possible. If each of the 5 people shakes hands with exactly 3 others, the total degree sum would be 5 × 3 = 15. However, the Handshaking Lemma requires that the sum of all vertex degrees in any graph must be even (each handshake involves two people and contributes 2 to the total). Since 15 is odd, such a configuration is mathematically impossible.
+  Optimized: ✅ No, this is not possible. 
+
+When each of 5 people shakes hands with exactly 3 others, the total degree sum is 5 × 3 = 15. However, by the Handshaking Lemma, the sum of all degrees must be even (equal to twice the number of edges). Since 15 is odd, such a configuration cannot exist.
+
+--- Q2 [✅ BOTH CORRECT] ---
+  context: There are three houses in a row: red, blue, and green (not necessarily in that order). The cat lives in the house immediately to the left of the blue house. The dog does not live in the red house. The green house is on the far right.
+  question: In which house does the cat live?
+
+  Expected:  Red house
+  Baseline:  ✅ The cat lives in the red house.
+  Optimized: ✅ The cat lives in the red house.
+
+--- Q3 [✅ BOTH CORRECT] ---
+  context: Five people (A, B, C, D, E) are sitting in a row. A is not next to B. B is next to C. C is in the middle. D is at one end. E is next to A.
+  question: What is the order from left to right? (Give one valid arrangement)
+
+  Expected:  D, B, C, E, A
+  Baseline:  ✅ D B C A E
+
+(Alternative valid arrangements: D B C E A, A E C B D, E A C B D)
+  Optimized: ✅ D, B, C, A, E
+
+--- Q4 [✅ BOTH CORRECT] ---
+  context: A farmer has 100 meters of fencing. He wants to make a rectangular pen against a barn wall (so he only needs fencing on 3 sides). He wants to maximize the area.
+  question: What are the dimensions of the pen for maximum area?
+
+  Expected:  25 meters by 50 meters
+  Baseline:  ✅ The dimensions for maximum area are:
+- Length parallel to the barn wall: 50 meters
+- Length of each perpendicular side: 25 meters
+
+This creates a rectangular pen with maximum area of 1,250 square meters.
+  Optimized: ✅ The dimensions of the pen for maximum area are:
+- **Length (parallel to barn wall): 50 meters**
+- **Width (perpendicular to barn wall): 25 meters**
+
+This configuration uses exactly 100 meters of fencing and produces a maximum area of 1,250 square meters.
+
+--- Q5 [✅ BOTH CORRECT] ---
+  context: A bag has 3 red balls and 2 blue balls. You draw two balls without replacement.
+  question: What is the probability that both balls are red? Express as a fraction.
+
+  Expected:  3/10
+  Baseline:  ✅ 3/10
+  Optimized: ✅ 3/10
+
+--- Q6 [❌ BOTH WRONG] ---
+  context: A test for a disease is 95% accurate (both sensitivity and specificity). The disease affects 1 in 1000 people.
+  question: If you test positive, what is the approximate probability you actually have the disease?
+
+  Expected:  About 2%
+  Baseline:  ❌ The approximate probability that you actually have the disease given a positive test is about 1.9% or roughly 1 in 50.
+
+This surprisingly low probability occurs because the disease is rare (1 in 1000), so even though the test is 95% accurate, false positives from the large population without the disease (999 out of 1000) vastly outnumber true positives from the small population with the disease (1 out of 1000).
+  Optimized: ❌ Approximately 1.86% (or roughly 1 in 54)
+
+More precisely: P(disease | positive) ≈ 0.0186 or about 1.9%
+
+This counterintuitive result demonstrates why a positive test on a rare disease requires additional confirmation testing before making clinical decisions.
+
+--- Q7 [✅ BOTH CORRECT] ---
+  context: A snail climbs a 30-foot well. Each day it climbs 3 feet, but each night it slips back 2 feet.
+  question: How many days does it take to escape the well?
+
+  Expected:  28
+  Baseline:  ✅ It takes 28 days for the snail to escape the well.
+  Optimized: ✅ 28 days
+
+--- Q8 [✅ BOTH CORRECT] ---
+  context: You have two ropes. Each rope takes exactly 60 minutes to burn from one end to the other, but they burn unevenly — so half the rope doesn't necessarily take 30 minutes.
+  question: How can you measure exactly 45 minutes using these two ropes?
+
+  Expected:  Light rope 1 from both ends and rope 2 from one end simultaneously. When rope 1 burns out (30 min), light the other end of rope 2. When rope 2 burns out, 45 minutes have passed.
+  Baseline:  ✅ 1. Light Rope 1 at both ends and Rope 2 at one end at time 0
+2. When Rope 1 completely burns out (at 30 minutes), light the other end of Rope 2
+3. When Rope 2 completely burns out, exactly 45 minutes have elapsed
+
+The logic: Rope 1 burns out in 30 minutes (both ends). At that point, Rope 2 has 30 minutes of burn time remaining. Lighting both ends of Rope 2 causes it to burn out in 15 more minutes (half of the remaining 30), totaling 45 minutes.
+  Optimized: ✅ Light both ends of Rope 1 and one end of Rope 2 simultaneously. When Rope 1 is completely burned (at 30 minutes), immediately light the other end of Rope 2. When Rope 2 is completely burned, exactly 45 minutes will have elapsed.
+
+==========================================================================================
+SUMMARY
+==========================================================================================
+  Baseline:  7/8 correct (87.5%)
+  Optimized: 7/8 correct (87.5%)
+  Delta:     +0
+==========================================================================================

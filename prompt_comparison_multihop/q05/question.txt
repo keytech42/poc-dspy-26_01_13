@@ -1,0 +1,8 @@
+[CONTEXT]
+A bag has 3 red balls and 2 blue balls. You draw two balls without replacement.
+
+[QUESTION]
+What is the probability that both balls are red? Express as a fraction.
+
+[EXPECTED ANSWER]
+3/10

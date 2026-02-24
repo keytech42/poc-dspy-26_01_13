@@ -1,0 +1,33 @@
+[SYSTEM]
+Your input fields are:
+1. `context` (str): 
+2. `question` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `answer` (str):
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## context ## ]]
+{context}
+
+[[ ## question ## ]]
+{question}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## answer ## ]]
+{answer}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Given the fields `context`, `question`, produce the fields `answer`.
+
+[USER]
+[[ ## context ## ]]
+A snail climbs a 30-foot well. Each day it climbs 3 feet, but each night it slips back 2 feet.
+
+[[ ## question ## ]]
+How many days does it take to escape the well?
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## answer ## ]]`, and then ending with the marker for `[[ ## completed ## ]]`.

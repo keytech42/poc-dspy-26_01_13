@@ -1,0 +1,121 @@
+[SYSTEM]
+Your input fields are:
+1. `context` (str): 
+2. `question` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `answer` (str):
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## context ## ]]
+{context}
+
+[[ ## question ## ]]
+{question}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## answer ## ]]
+{answer}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Given a context that describes a set of comparative relationships between a group of entities, and a question that asks about the overall ranking or ordering of those entities, use multi-hop reasoning to infer the final ranking and provide the answer.
+        
+        Specifically, the input fields are:
+        - `context`: A set of comparative statements that describe the relationships between the entities, such as "A is taller than B", "C is faster than D", etc.
+        - `question`: A question that asks about the overall ranking or ordering of the entities, such as "Which entity is the tallest?" or "Rank the entities from fastest to slowest."
+        
+        Your task is to:
+        1. Carefully read and understand the context.
+        2. Apply logical reasoning to deduce the relative rankings of the entities based on the comparative statements.
+        3. Use that reasoning to determine the final answer to the question.
+        4. Provide the answer in the `answer` field, and explain your step-by-step reasoning in the `reasoning` field.
+        
+        The goal is to demonstrate the ability to perform multi-hop inference and reasoning to solve complex comparison and ordering tasks.
+
+[USER]
+[[ ## context ## ]]
+Box A weighs more than Box B. Box C weighs less than Box D. Box B weighs more than Box D. Box E weighs less than Box C. Box F weighs more than Box A but less than Box G.
+
+[[ ## question ## ]]
+Which box is the lightest?
+
+[ASSISTANT]
+[[ ## reasoning ## ]]
+Based on the information provided in the context:
+- Box A weighs more than Box B
+- Box C weighs less than Box D
+- Box B weighs more than Box D
+- Box E weighs less than Box C
+- Box F weighs more than Box A but less than Box G
+
+Combining these facts, we can deduce that the lightest box is Box E, since it weighs less than Box C.
+
+[[ ## answer ## ]]
+Box E
+
+[[ ## completed ## ]]
+
+
+[USER]
+[[ ## context ## ]]
+None of the managers approved the proposal. The CEO is not a manager. The board said they would approve whatever the CEO does not reject. The CEO rejected the proposal.
+
+[[ ## question ## ]]
+Did the board approve the proposal?
+
+[ASSISTANT]
+[[ ## reasoning ## ]]
+Based on the information provided in the context:
+- None of the managers approved the proposal
+- The CEO is not a manager
+- The board said they would approve whatever the CEO does not reject
+- The CEO rejected the proposal
+
+Therefore, since the CEO rejected the proposal, the board did not approve the proposal.
+
+[[ ## answer ## ]]
+No, the board did not approve the proposal.
+
+[[ ## completed ## ]]
+
+
+[USER]
+[[ ## context ## ]]
+Train X is faster than Train Y. Train Z is slower than Train W. Train Y is faster than Train W. Train V is faster than Train X but slower than Train U.
+
+[[ ## question ## ]]
+Rank all trains from fastest to slowest.
+
+[ASSISTANT]
+[[ ## reasoning ## ]]
+To rank the trains from fastest to slowest, I will use the information provided in the context:
+- Train X is faster than Train Y
+- Train Z is slower than Train W
+- Train Y is faster than Train W
+- Train V is faster than Train X but slower than Train U
+
+Using this information, I can deduce the following ranking from fastest to slowest:
+1. Train U
+2. Train V
+3. Train X
+4. Train Y
+5. Train W
+6. Train Z
+
+[[ ## answer ## ]]
+Train U, Train V, Train X, Train Y, Train W, Train Z
+
+[[ ## completed ## ]]
+
+
+[USER]
+[[ ## context ## ]]
+A group has 5 people. Each person shakes hands with exactly 3 others. No two people shake hands more than once.
+
+[[ ## question ## ]]
+Is this possible?
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## answer ## ]]`, and then ending with the marker for `[[ ## completed ## ]]`.

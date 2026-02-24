@@ -1,0 +1,8 @@
+[CONTEXT]
+A test for a disease is 95% accurate (both sensitivity and specificity). The disease affects 1 in 1000 people.
+
+[QUESTION]
+If you test positive, what is the approximate probability you actually have the disease?
+
+[EXPECTED ANSWER]
+About 2%

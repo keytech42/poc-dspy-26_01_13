@@ -1,0 +1,109 @@
+[SYSTEM]
+Your input fields are:
+1. `context` (str): 
+2. `question` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `answer` (str):
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## context ## ]]
+{context}
+
+[[ ## question ## ]]
+{question}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## answer ## ]]
+{answer}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Given the fields `context`, `question`, produce the fields `answer`.
+
+[USER]
+[[ ## context ## ]]
+Box A weighs more than Box B. Box C weighs less than Box D. Box B weighs more than Box D. Box E weighs less than Box C. Box F weighs more than Box A but less than Box G.
+
+[[ ## question ## ]]
+Which box is the lightest?
+
+[ASSISTANT]
+[[ ## reasoning ## ]]
+Based on the given information, we can infer the following:
+- Box A weighs more than Box B
+- Box B weighs more than Box D
+- Box C weighs less than Box D
+- Box E weighs less than Box C
+- Box F weighs more than Box A but less than Box G
+
+Therefore, the lightest box must be Box E, as it weighs less than Box C.
+
+[[ ## answer ## ]]
+Box E
+
+[[ ## completed ## ]]
+
+
+[USER]
+[[ ## context ## ]]
+Train X is faster than Train Y. Train Z is slower than Train W. Train Y is faster than Train W. Train V is faster than Train X but slower than Train U.
+
+[[ ## question ## ]]
+Rank all trains from fastest to slowest.
+
+[ASSISTANT]
+[[ ## reasoning ## ]]
+To rank the trains from fastest to slowest, we can use the information provided in the context:
+- Train X is faster than Train Y
+- Train Z is slower than Train W
+- Train Y is faster than Train W
+- Train V is faster than Train X but slower than Train U
+
+From this, we can deduce the following order from fastest to slowest:
+1. Train U
+2. Train V
+3. Train X
+4. Train Y
+5. Train W
+6. Train Z
+
+[[ ## answer ## ]]
+The ranking of the trains from fastest to slowest is:
+1. Train U
+2. Train V
+3. Train X
+4. Train Y
+5. Train W
+6. Train Z
+
+[[ ## completed ## ]]
+
+
+[USER]
+[[ ## context ## ]]
+None of the managers approved the proposal. The CEO is not a manager. The board said they would approve whatever the CEO does not reject. The CEO rejected the proposal.
+
+[[ ## question ## ]]
+Did the board approve the proposal?
+
+[ASSISTANT]
+[[ ## reasoning ## ]]
+The CEO rejected the proposal, and the board said they would approve whatever the CEO does not reject. Since the CEO rejected the proposal, the board did not approve it.
+
+[[ ## answer ## ]]
+No, the board did not approve the proposal.
+
+[[ ## completed ## ]]
+
+
+[USER]
+[[ ## context ## ]]
+A test for a disease is 95% accurate (both sensitivity and specificity). The disease affects 1 in 1000 people.
+
+[[ ## question ## ]]
+If you test positive, what is the approximate probability you actually have the disease?
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## answer ## ]]`, and then ending with the marker for `[[ ## completed ## ]]`.

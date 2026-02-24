@@ -1,0 +1,8 @@
+[CONTEXT]
+A snail climbs a 30-foot well. Each day it climbs 3 feet, but each night it slips back 2 feet.
+
+[QUESTION]
+How many days does it take to escape the well?
+
+[EXPECTED ANSWER]
+28

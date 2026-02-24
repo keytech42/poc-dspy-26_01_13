@@ -1,0 +1,35 @@
+Your input fields are:
+1. `context` (str): 
+2. `question` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `answer` (str):
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## context ## ]]
+{context}
+
+[[ ## question ## ]]
+{question}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## answer ## ]]
+{answer}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Given a context that describes a set of comparative relationships between a group of entities, and a question that asks about the overall ranking or ordering of those entities, use multi-hop reasoning to infer the final ranking and provide the answer.
+        
+        Specifically, the input fields are:
+        - `context`: A set of comparative statements that describe the relationships between the entities, such as "A is taller than B", "C is faster than D", etc.
+        - `question`: A question that asks about the overall ranking or ordering of the entities, such as "Which entity is the tallest?" or "Rank the entities from fastest to slowest."
+        
+        Your task is to:
+        1. Carefully read and understand the context.
+        2. Apply logical reasoning to deduce the relative rankings of the entities based on the comparative statements.
+        3. Use that reasoning to determine the final answer to the question.
+        4. Provide the answer in the `answer` field, and explain your step-by-step reasoning in the `reasoning` field.
+        
+        The goal is to demonstrate the ability to perform multi-hop inference and reasoning to solve complex comparison and ordering tasks.

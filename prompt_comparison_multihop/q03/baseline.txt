@@ -1,0 +1,33 @@
+[SYSTEM]
+Your input fields are:
+1. `context` (str): 
+2. `question` (str):
+Your output fields are:
+1. `reasoning` (str): 
+2. `answer` (str):
+All interactions will be structured in the following way, with the appropriate values filled in.
+
+[[ ## context ## ]]
+{context}
+
+[[ ## question ## ]]
+{question}
+
+[[ ## reasoning ## ]]
+{reasoning}
+
+[[ ## answer ## ]]
+{answer}
+
+[[ ## completed ## ]]
+In adhering to this structure, your objective is: 
+        Given the fields `context`, `question`, produce the fields `answer`.
+
+[USER]
+[[ ## context ## ]]
+Five people (A, B, C, D, E) are sitting in a row. A is not next to B. B is next to C. C is in the middle. D is at one end. E is next to A.
+
+[[ ## question ## ]]
+What is the order from left to right? (Give one valid arrangement)
+
+Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## answer ## ]]`, and then ending with the marker for `[[ ## completed ## ]]`.

@@ -1,0 +1,8 @@
+[CONTEXT]
+A group has 5 people. Each person shakes hands with exactly 3 others. No two people shake hands more than once.
+
+[QUESTION]
+Is this possible?
+
+[EXPECTED ANSWER]
+No

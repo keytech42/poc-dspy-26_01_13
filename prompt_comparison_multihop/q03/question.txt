@@ -1,0 +1,8 @@
+[CONTEXT]
+Five people (A, B, C, D, E) are sitting in a row. A is not next to B. B is next to C. C is in the middle. D is at one end. E is next to A.
+
+[QUESTION]
+What is the order from left to right? (Give one valid arrangement)
+
+[EXPECTED ANSWER]
+D, B, C, E, A

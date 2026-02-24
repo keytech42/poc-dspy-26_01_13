@@ -1,0 +1,8 @@
+[CONTEXT]
+There are three houses in a row: red, blue, and green (not necessarily in that order). The cat lives in the house immediately to the left of the blue house. The dog does not live in the red house. The green house is on the far right.
+
+[QUESTION]
+In which house does the cat live?
+
+[EXPECTED ANSWER]
+Red house
